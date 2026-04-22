@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High-Impact Written Communication Workshop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .highlight-red { background-color: #fee2e2; text-decoration: line-through; color: #991b1b; padding: 0 2px; border-radius: 2px; }
+        .highlight-green { background-color: #dcfce7; font-weight: 600; color: #166534; padding: 0 2px; border-radius: 2px; }
+        
+        .tab-active { border-bottom: 3px solid #3b82f6; color: #3b82f6; }
+        
+        .scenario-card:hover { transform: translateY(-2px); transition: all 0.2s ease; }
+        .example-tab.active { background-color: #3b82f6; color: white; border-color: #3b82f6; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white border-b border-slate-200 py-4 px-6 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="bg-blue-600 p-2 rounded-lg text-white">
+                <i class="fa-solid fa-pen-nib"></i>
+            </div>
+            <span class="font-bold text-xl tracking-tight">ImpactWrite <span class="text-blue-600">Workshop</span></span>
+        </div>
+        <div class="flex gap-6 font-medium text-slate-600">
+            <a href="#concepts" class="hover:text-blue-600">Concepts</a>
+            <a href="#redpen" class="hover:text-blue-600">Red Pen Challenge</a>
+            <a href="#ian" class="hover:text-blue-600">IAN Builder</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="max-w-6xl mx-auto px-6 py-20 text-center">
+        <h1 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-slate-900">
+            Stop Writing <span class="text-blue-600">Stories</span>.<br>Start Writing <span class="text-blue-600">Solutions</span>.
+        </h1>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto mb-10">
+            A hands-on interactive training on mastering BLUF and the IAN framework for professional clarity.
+        </p>
+        <div class="flex justify-center gap-4">
+            <a href="#redpen" class="bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 shadow-lg shadow-blue-200">Start Workshop</a>
+            <a href="#concepts" class="bg-white text-slate-700 border border-slate-200 px-8 py-3 rounded-full font-bold hover:bg-slate-50">View Concepts</a>
+        </div>
+    </header>
+
+    <!-- Core Concepts Section -->
+    <section id="concepts" class="py-20 bg-white border-y border-slate-200">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 text-center">The Communication Toolkit</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 shadow-sm">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-6 text-xl">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">BLUF</h3>
+                    <p class="text-slate-600">Bottom Line Up Front. Put your conclusion or request in the first sentence. Don't build up to it.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 shadow-sm">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mb-6 text-xl">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Scannability</h3>
+                    <p class="text-slate-600">Use bullet points, bold headers, and short paragraphs. Help the reader's eye find the "Ask."</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 shadow-sm">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-6 text-xl">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">IAN Framework</h3>
+                    <p class="text-slate-600">The professional architecture for issues: <strong>I</strong>ssue, <strong>A</strong>nalysis, and <strong>N</strong>ext Steps.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Red Pen Challenge -->
+    <section id="redpen" class="py-20 max-w-5xl mx-auto px-6">
+        <div class="text-center mb-8">
+            <span class="uppercase tracking-widest text-sm font-bold text-blue-600">Challenge 01</span>
+            <h2 class="text-4xl font-bold mt-2">The Red Pen Challenge</h2>
+            <p class="text-slate-600 mt-4">Identify the clutter and see the professional transformation.</p>
+        </div>
+
+        <!-- Example Selector -->
+        <div class="flex justify-center gap-2 mb-10 overflow-x-auto pb-2">
+            <button onclick="switchRedPen(0)" id="rp-tab-0" class="example-tab active border border-slate-200 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all">Project Timeline</button>
+            <button onclick="switchRedPen(1)" id="rp-tab-1" class="example-tab border border-slate-200 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all">Feedback Request</button>
+            <button onclick="switchRedPen(2)" id="rp-tab-2" class="example-tab border border-slate-200 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all">Follow-Up</button>
+        </div>
+
+        <div class="glass-card rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-slate-100 border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                </div>
+                <span class="text-sm font-medium text-slate-500 mono" id="rp-filename">new_message.msg</span>
+            </div>
+            
+            <div class="p-8">
+                <div id="email-content" class="text-lg leading-relaxed text-slate-700 bg-white p-6 rounded-xl border border-slate-100 transition-all duration-300 min-h-[250px]">
+                    <p id="red-pen-text">
+                        <!-- Content loaded via JS -->
+                    </p>
+                </div>
+
+                <div class="mt-8 flex flex-wrap gap-4 justify-center">
+                    <button onclick="highlightClutter()" class="bg-red-100 text-red-700 px-6 py-3 rounded-xl font-bold hover:bg-red-200 transition-all">
+                        <i class="fa-solid fa-eraser mr-2"></i> Show Clutter
+                    </button>
+                    <button onclick="revealFix()" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Reveal BLUF Version
+                    </button>
+                    <button onclick="resetRedPen()" class="text-slate-500 px-6 py-3 rounded-xl font-medium hover:text-slate-800 transition-all">
+                        Reset
+                    </button>
+                </div>
+            </div>
+            
+            <div id="clutter-explanation" class="hidden bg-blue-50 p-6 border-t border-blue-100 text-sm text-blue-800">
+                <p id="explanation-text"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- IAN Builder -->
+    <section id="ian" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="uppercase tracking-widest text-sm font-bold text-blue-400">Challenge 02</span>
+                <h2 class="text-4xl font-bold mt-2">The IAN Builder</h2>
+                <p class="text-slate-400 mt-4">Practice framing an issue using the Issue-Analysis-Next framework.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12">
+                <!-- Scenarios -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h3 class="text-xl font-bold mb-6 text-blue-400">Select a Scenario:</h3>
+                    
+                    <button onclick="selectScenario('api')" class="scenario-card w-full text-left p-5 rounded-2xl bg-slate-800 border border-slate-700 hover:border-blue-500 transition-all active:scale-95 group">
+                        <h4 class="font-bold group-hover:text-blue-400">The Server Outage</h4>
+                        <p class="text-xs text-slate-500 mt-2">The payment gateway is down and the team is panicking.</p>
+                    </button>
+
+                    <button onclick="selectScenario('budget')" class="scenario-card w-full text-left p-5 rounded-2xl bg-slate-800 border border-slate-700 hover:border-blue-500 transition-all active:scale-95 group">
+                        <h4 class="font-bold group-hover:text-blue-400">Budget Overrun</h4>
+                        <p class="text-xs text-slate-500 mt-2">Marketing spend is 20% over budget this month.</p>
+                    </button>
+
+                    <button onclick="selectScenario('client')" class="scenario-card w-full text-left p-5 rounded-2xl bg-slate-800 border border-slate-700 hover:border-blue-500 transition-all active:scale-95 group">
+                        <h4 class="font-bold group-hover:text-blue-400">Delayed Deliverable</h4>
+                        <p class="text-xs text-slate-500 mt-2">The main design asset won't be ready for Monday's meeting.</p>
+                    </button>
+                </div>
+
+                <!-- Input Zone -->
+                <div class="lg:col-span-8">
+                    <div id="scenario-prompt" class="mb-6 p-6 bg-blue-900/30 border border-blue-800 rounded-2xl text-blue-100 italic">
+                        Select a scenario to begin your architectural rewrite.
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-400 mb-2 uppercase tracking-wide">Issue (What & Impact)</label>
+                            <input type="text" id="input-issue" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 text-white focus:border-blue-500 focus:outline-none transition-all" placeholder="State the problem clearly...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-400 mb-2 uppercase tracking-wide">Analysis (What you've tried)</label>
+                            <textarea id="input-analysis" rows="3" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 text-white focus:border-blue-500 focus:outline-none transition-all" placeholder="List your findings..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-400 mb-2 uppercase tracking-wide">Next Steps (Owner & Deadline)</label>
+                            <input type="text" id="input-next" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 text-white focus:border-blue-500 focus:outline-none transition-all" placeholder="Who is doing what?">
+                        </div>
+
+                        <button onclick="evaluateIAN()" class="w-full bg-blue-600 py-4 rounded-xl font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-900">
+                            Compare with Expert Model
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Comparison -->
+    <div id="compare-modal" class="fixed inset-0 bg-slate-900/90 hidden z-[100] items-center justify-center p-6">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-3xl font-bold text-slate-900">Expert Comparison</h3>
+                    <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-2xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                        <span class="text-xs font-bold text-slate-400 uppercase">Your Version</span>
+                        <div id="user-version" class="mt-4 space-y-4">
+                            <!-- User content injected here -->
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                        <span class="text-xs font-bold text-blue-400 uppercase">Expert Model (IAN)</span>
+                        <div id="expert-version" class="mt-4 space-y-4">
+                            <!-- Expert content injected here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-10 p-6 bg-slate-900 text-white rounded-2xl">
+                    <h4 class="font-bold text-blue-400 mb-2">Key Improvement:</h4>
+                    <p id="improvement-tip">Focus on removing the "narrative" and using bullets to categorize your investigation results.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-12 text-center text-slate-500 text-sm">
+        <p>© 2024 High-Impact Written Communication Training</p>
+        <div class="flex justify-center gap-6 mt-4">
+            <a href="#" class="hover:text-blue-600">Download Cheat Sheet</a>
+            <a href="#" class="hover:text-blue-600">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script>
+        const redPenExamples = [
+            {
+                filename: "timeline_update.msg",
+                original: "Hi Team, <br><br> I was thinking about the project and after looking at the notes from our session yesterday afternoon, I was thinking about the timeline we discussed for the Phase 2 rollout. I know we initially said we'd aim for the 15th, but after I got off the call, I took a deeper look at the server logs and it seems like we might run into some issues if we try to push everything at once. I think it might be a good idea to push the date to the 22nd instead so we have enough breathing room. Let me know what you think about the shift in timing?",
+                clutter: "Hi Team, <br><br> <span class='highlight-red'>I was thinking about the project and after looking at the notes from our session yesterday afternoon,</span> I was thinking about the timeline <span class='highlight-red'>we discussed</span> for the Phase 2 rollout. <span class='highlight-red'>I know we initially said we'd aim for the 15th, but</span> after I got off the call, I took a deeper look at the server logs and <span class='highlight-red'>it seems like we might run into some issues if we try to push everything at once. I think it might be a good idea to</span> push the date to the 22nd instead <span class='highlight-red'>so we have enough breathing room. Let me know what you think about the shift in timing?</span>",
+                fixed: "<strong>Subject: PROPOSAL: Rescheduling Phase 2 to Oct 22</strong><br><br>Hi Team,<br><br><span class='highlight-green'>I'd like to suggest moving the Phase 2 rollout to Oct 22 to ensure a stable release.</span><br><br>Logs suggest potential bandwidth issues on the original date. <br><br><strong>Next Step:</strong> Could you please confirm if this date works for your team by Friday?",
+                explanation: "<strong>Why these were removed:</strong> 'I was thinking' and 'I think maybe' are <em>weak qualifiers</em>. They sound uncertain. 'I know we initially said' is unnecessary history that delays the main point."
+            },
+            {
+                filename: "feedback_request.msg",
+                original: "Hi Mark, <br><br> I've attached the draft of the Q4 report. I was hoping you could take a look at it when you get a chance and let me know if you have any thoughts or suggestions on the direction we are taking. I know you're busy so no rush, just whenever you can. Thanks!",
+                clutter: "Hi Mark, <br><br> I've attached the draft of the Q4 report. <span class='highlight-red'>I was hoping you could</span> take a look at it <span class='highlight-red'>when you get a chance and let me know if you have any thoughts or suggestions on the direction we are taking. I know you're busy so no rush, just whenever you can.</span> Thanks!",
+                fixed: "<strong>Subject: FOR REVIEW: Q4 Report Draft (Feedback by Tue 4pm)</strong><br><br>Hi Mark,<br><br>Attached is the Q4 report draft. <span class='highlight-green'>I'd appreciate your feedback on the 'Strategic Direction' section by Tuesday at 4:00 PM.</span><br><br>Specifically, your sign-off on the growth projections would be very helpful.",
+                explanation: "<strong>Why these were removed:</strong> 'When you get a chance' and 'No rush' lead to the email being ignored. 'Thoughts or suggestions' is too broad; specify what you actually need to reduce the reader's mental effort."
+            },
+            {
+                filename: "follow_up.msg",
+                original: "Hi Sarah, <br><br> I'm just checking in to see if you had a chance to look at the email I sent on Wednesday about the invoice issue. I haven't heard back yet so I wanted to follow up and see if there was anything else you needed from my end to get that processed? Let me know if you need anything else.",
+                clutter: "Hi Sarah, <br><br> <span class='highlight-red'>I'm just checking in to see if you had a chance to look at the email I sent on Wednesday about the invoice issue. I haven't heard back yet so I wanted to follow up and see if there was anything else you needed from my end to get that processed?</span> Let me know if you need anything else.",
+                fixed: "<strong>Subject: FOLLOW-UP: Outstanding Invoice #402</strong><br><br>Hi Sarah,<br><br><span class='highlight-green'>I'm following up on invoice #402. Please let me know if you need any additional documentation to help get this processed today.</span><br><br>The vendor has asked for a status update by 5:00 PM. Thank you!",
+                explanation: "<strong>Why these were removed:</strong> 'Just checking in' and 'I haven't heard back yet' sound passive or slightly accusatory. Focus on the <em>goal</em> (processing the invoice) and provide an immediate question they can answer."
+            }
+        ];
+
+        let currentRPIndex = 0;
+
+        function switchRedPen(index) {
+            currentRPIndex = index;
+            document.querySelectorAll('.example-tab').forEach((tab, i) => {
+                if (i === index) tab.classList.add('active');
+                else tab.classList.remove('active');
+            });
+            resetRedPen();
+        }
+
+        function highlightClutter() {
+            const el = document.getElementById('red-pen-text');
+            const ex = redPenExamples[currentRPIndex];
+            el.innerHTML = ex.clutter;
+            document.getElementById('explanation-text').innerHTML = ex.explanation;
+            document.getElementById('clutter-explanation').classList.remove('hidden');
+        }
+
+        function revealFix() {
+            const el = document.getElementById('red-pen-text');
+            const ex = redPenExamples[currentRPIndex];
+            el.innerHTML = ex.fixed;
+            document.getElementById('clutter-explanation').classList.add('hidden');
+        }
+
+        function resetRedPen() {
+            const el = document.getElementById('red-pen-text');
+            const ex = redPenExamples[currentRPIndex];
+            el.innerHTML = ex.original;
+            document.getElementById('rp-filename').innerText = ex.filename;
+            document.getElementById('clutter-explanation').classList.add('hidden');
+        }
+
+        // Initialize first example
+        window.onload = () => {
+            resetRedPen();
+        };
+
+        const scenarios = {
+            api: {
+                prompt: "SCENARIO: The payment gateway is down. Customer support is flooded with 500+ tickets. You've checked the internal logs and they show a 'Connection Timeout'. You think it might be the provider, Stripe, but you haven't confirmed yet.",
+                expert: {
+                    issue: "Payment Gateway Outage (Stripe) affecting all checkouts for the last 45 minutes.",
+                    analysis: ["Internal logs show 'Error 504: Timeout'.", "Checked our firewall; no blocks detected.", "Stripe status page shows 'Operational', but social media indicates regional issues."],
+                    next: "Escalating to Stripe Enterprise support (Owner: Kevin | ETA: 10:30 AM)."
+                }
+            },
+            budget: {
+                prompt: "SCENARIO: The Q3 marketing budget has been exceeded by $12,000. Most of it went to LinkedIn ads. We need to decide if we stop the ads or pull money from the Events budget.",
+                expert: {
+                    issue: "$12,000 budget overrun in Q3 Paid Social media spend.",
+                    analysis: ["LinkedIn CPC increased by 40% last week.", "Events budget currently has a $15k surplus.", "Current ROI remains high (4.2x)."],
+                    next: "Transferring $12k from Events to Paid Social (Owner: Sarah | Pending: CFO Approval)."
+                }
+            },
+            client: {
+                prompt: "SCENARIO: The branding deck for Project 'Nexus' isn't ready. The lead designer is sick. We have a meeting with the client on Monday morning. We only have the rough sketches.",
+                expert: {
+                    issue: 'Nexus Project branding deck delayed; will not be ready for Monday 9:00 AM meeting.',
+                    analysis: ["Lead designer is OOO due to illness.", "Internal review of rough sketches is complete.", "No alternate designer available for weekend work."],
+                    next: "Requesting meeting reschedule to Wednesday OR presenting rough sketches for directional feedback (Owner: Mark | Contact client by 4:00 PM)."
+                }
+            }
+        };
+
+        let activeScenario = null;
+
+        function selectScenario(id) {
+            activeScenario = scenarios[id];
+            document.getElementById('scenario-prompt').innerText = activeScenario.prompt;
+            document.querySelectorAll('.scenario-card').forEach(c => c.classList.remove('border-blue-500', 'bg-slate-700/50'));
+            // Visual feedback on card selection would go here
+        }
+
+        function evaluateIAN() {
+            if(!activeScenario) {
+                alert("Please select a scenario first!");
+                return;
+            }
+
+            const userIssue = document.getElementById('input-issue').value;
+            const userAnalysis = document.getElementById('input-analysis').value;
+            const userNext = document.getElementById('input-next').value;
+
+            document.getElementById('user-version').innerHTML = `
+                <p><strong>Issue:</strong> ${userIssue || '[Empty]'}</p>
+                <p><strong>Analysis:</strong> ${userAnalysis || '[Empty]'}</p>
+                <p><strong>Next:</strong> ${userNext || '[Empty]'}</p>
+            `;
+
+            document.getElementById('expert-version').innerHTML = `
+                <p><strong class="text-blue-600">Issue:</strong> ${activeScenario.expert.issue}</p>
+                <p><strong class="text-blue-600">Analysis:</strong></p>
+                <ul class="list-disc ml-5 space-y-1">
+                    ${activeScenario.expert.analysis.map(a => `<li>${a}</li>`).join('')}
+                </ul>
+                <p><strong class="text-blue-600">Next Step:</strong> ${activeScenario.expert.next}</p>
+            `;
+
+            document.getElementById('compare-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('compare-modal').style.display = 'none';
+        }
+
+        // Close modal on escape
+        window.onkeydown = function(event) {
+            if (event.keyCode == 27) closeModal();
+        }
+    </script>
+</body>
+</html>
